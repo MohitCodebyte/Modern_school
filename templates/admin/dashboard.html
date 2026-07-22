@@ -1,0 +1,121 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}Dashboard Overview — Excellence Academy CMS{% endblock %}
+{% block header_title %}Dashboard Overview{% endblock %}
+
+{% block content %}
+<!-- Quick Stat Cards -->
+<div class="stat-card-grid">
+    <div class="cms-card" style="border-left: 4px solid #10B981;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <span style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Active Announcements</span>
+                <h3 style="font-size: 2.2rem; font-weight: 800; color: var(--text-primary); margin-top: 0.25rem;">{{ stats.announcements_count }}</h3>
+            </div>
+            <div style="width: 48px; height: 48px; background: rgba(16, 185, 129, 0.1); color: #10B981; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+                <i class="fa-solid fa-bullhorn"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="cms-card" style="border-left: 4px solid #0EA5E9;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <span style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Published News</span>
+                <h3 style="font-size: 2.2rem; font-weight: 800; color: var(--text-primary); margin-top: 0.25rem;">{{ stats.news_count }}</h3>
+            </div>
+            <div style="width: 48px; height: 48px; background: rgba(14, 165, 233, 0.1); color: #0EA5E9; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+                <i class="fa-solid fa-newspaper"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="cms-card" style="border-left: 4px solid #8B5CF6;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <span style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Faculty Members</span>
+                <h3 style="font-size: 2.2rem; font-weight: 800; color: var(--text-primary); margin-top: 0.25rem;">{{ stats.faculty_count }}</h3>
+            </div>
+            <div style="width: 48px; height: 48px; background: rgba(139, 92, 246, 0.1); color: #8B5CF6; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+                <i class="fa-solid fa-user-tie"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="cms-card" style="border-left: 4px solid #F59E0B;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <span style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Student Scorecards</span>
+                <h3 style="font-size: 2.2rem; font-weight: 800; color: var(--text-primary); margin-top: 0.25rem;">{{ stats.scores_count }}</h3>
+            </div>
+            <div style="width: 48px; height: 48px; background: rgba(245, 158, 11, 0.1); color: #F59E0B; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="admin-dashboard-grid">
+    <!-- Recent Announcements -->
+    <div class="cms-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+            <h3 style="font-size: 1.15rem; font-weight: 700;">Recent Announcements</h3>
+            <a href="{{ url_for('admin.manage_announcements') }}" style="font-size: 0.85rem; font-weight: 600; color: var(--accent-primary);">Manage All &rarr;</a>
+        </div>
+        <div class="table-responsive">
+            <table class="cms-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ann in announcements %}
+                    <tr>
+                        <td><strong>{{ ann.title }}</strong></td>
+                        <td>
+                            {% if ann.is_active %}
+                            <span class="badge-active">Active</span>
+                            {% else %}
+                            <span class="badge-inactive">Inactive</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="2" class="text-muted">No announcements found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Recent News Posts -->
+    <div class="cms-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+            <h3 style="font-size: 1.15rem; font-weight: 700;">Recent News Posts</h3>
+            <a href="{{ url_for('admin.manage_news') }}" style="font-size: 0.85rem; font-weight: 600; color: var(--accent-primary);">Manage All &rarr;</a>
+        </div>
+        <div class="table-responsive">
+            <table class="cms-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Published Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for post in news %}
+                    <tr>
+                        <td><strong>{{ post.title }}</strong></td>
+                        <td class="text-muted">{{ post.published_at.strftime('%Y-%m-%d') }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="2" class="text-muted">No news posts published.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

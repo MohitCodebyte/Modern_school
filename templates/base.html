@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>{% block title %}Excellence Academy — World-Class Education & Character Leadership{% endblock %}</title>
+    <meta name="description" content="Excellence Academy is a premier private educational institution offering world-class academics, state-of-the-art facilities, and holistic character development.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons (FontAwesome CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Main Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="light-theme">
+
+    {% if active_announcements %}
+    <!-- GLOBAL TOP ANNOUNCEMENT BANNER -->
+    <div class="top-announcement-banner" id="global-announcement-banner">
+        <div class="banner-container">
+            <span class="banner-badge"><i class="fa-solid fa-bullhorn"></i> ANNOUNCEMENT</span>
+            <div class="banner-text-slider" id="banner-text-slider">
+                {% for ann in active_announcements %}
+                <span class="banner-item {% if loop.first %}active{% endif %}" data-index="{{ loop.index0 }}">
+                    <strong>{{ ann.title }}:</strong> {{ ann.message }}
+                </span>
+                {% endfor %}
+            </div>
+            <button class="banner-close-btn" id="dismiss-announcement-btn" aria-label="Close Announcement">&times;</button>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Screen Preloader Overlay -->
+    <div id="experience-preloader" class="preloader-container">
+        <div class="preloader-content">
+            <div class="preloader-brand">
+                <span class="preloader-crest"><i class="fa-solid fa-graduation-cap"></i></span>
+                <span class="preloader-title">EXCELLENCE ACADEMY</span>
+            </div>
+            <div class="preloader-bar-bg">
+                <div id="preloader-bar-fill" class="preloader-bar-fill"></div>
+            </div>
+            <div class="preloader-status">
+                <span id="preloader-text">Loading Experience...</span>
+                <span id="preloader-percent">0%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation Backdrop Overlay -->
+    <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
+
+    <!-- Navigation Header with Pixel-Accurate Apple.com Mega Menu -->
+    <header id="main-header" class="site-header navbar-glass">
+        <div class="header-container">
+            <a href="/" class="brand-logo">
+                <div class="logo-mark">EA</div>
+                <div class="logo-text">
+                    <span class="brand-name">EXCELLENCE</span>
+                    <span class="brand-sub">ACADEMY</span>
+                </div>
+            </a>
+
+            <nav class="main-nav" id="main-nav">
+                <ul class="nav-list">
+                    <!-- Home -->
+                    <li class="nav-item">
+                        <a href="/#hero" class="nav-link">Home</a>
+                    </li>
+
+                    <!-- Campus Tour -->
+                    <li class="nav-item has-mega" data-menu="campus-tour">
+                        <a href="/campus/overview" class="nav-link">
+                            <span>Campus Tour</span>
+                            <i class="fa-solid fa-chevron-down nav-arrow mobile-only"></i>
+                        </a>
+                        <!-- Mobile Accordion Sub-links -->
+                        <div class="mobile-accordion-content">
+                            <span class="acc-cat">Explore Campus</span>
+                            <a href="/campus/overview">Our Campus</a>
+                            <a href="/campus/classrooms">Classrooms</a>
+                            <a href="/campus/map">Campus Map</a>
+                            <span class="acc-cat">Facilities</span>
+                            <a href="/campus/dining">Dining & Nutrition</a>
+                            <a href="/campus/sports">Sports Complex</a>
+                            <a href="/campus/auditorium">Auditorium & Arts</a>
+                            <span class="acc-cat">More</span>
+                            <a href="/campus/virtual-tour">Virtual Tour Video</a>
+                            <a href="/admissions/schedule-tour">Book a Visit</a>
+                        </div>
+                    </li>
+
+                    <!-- Academics -->
+                    <li class="nav-item has-mega" data-menu="academics">
+                        <a href="/academics/stem-robotics" class="nav-link">
+                            <span>Academics</span>
+                            <i class="fa-solid fa-chevron-down nav-arrow mobile-only"></i>
+                        </a>
+                        <div class="mobile-accordion-content">
+                            <span class="acc-cat">Programs</span>
+                            <a href="/academics/stem-robotics">STEM & Robotics</a>
+                            <a href="/academics/humanities-ethics">Humanities & Ethics</a>
+                            <a href="/academics/fine-arts">Fine Arts & Sound</a>
+                            <a href="/academics/venture-incubator">Venture Incubator</a>
+                            <span class="acc-cat">Curriculum</span>
+                            <a href="/academics/grade-levels">Grade Levels</a>
+                            <a href="/academics/course-catalog">Course Catalog</a>
+                            <a href="/academics/learning-philosophy">Learning Philosophy</a>
+                            <span class="acc-cat">Resources</span>
+                            <a href="/academics/library">Library</a>
+                            <a href="/academics/research-labs">Research Labs</a>
+                            <a href="/academics/study-abroad">Study Abroad</a>
+                        </div>
+                    </li>
+
+                    <!-- Admissions -->
+                    <li class="nav-item has-mega" data-menu="admissions">
+                        <a href="/admissions/how-to-apply" class="nav-link">
+                            <span>Admissions</span>
+                            <i class="fa-solid fa-chevron-down nav-arrow mobile-only"></i>
+                        </a>
+                        <div class="mobile-accordion-content">
+                            <span class="acc-cat">Apply</span>
+                            <a href="/admissions/how-to-apply">How to Apply</a>
+                            <a href="/admissions/timeline">Admissions Timeline</a>
+                            <a href="/admissions/tuition-financial-aid">Tuition & Financial Aid</a>
+                            <span class="acc-cat">Visit Us</span>
+                            <a href="/admissions/schedule-tour">Schedule a Tour</a>
+                            <a href="/admissions/open-house">Open House Events</a>
+                            <a href="/admissions/virtual-info-sessions">Virtual Info Sessions</a>
+                            <span class="acc-cat">For Families</span>
+                            <a href="/admissions/faqs">FAQs</a>
+                            <a href="/admissions/scholarships">Scholarship Programs</a>
+                        </div>
+                    </li>
+
+                    <!-- Faculty -->
+                    <li class="nav-item has-mega" data-menu="faculty">
+                        <a href="/faculty/meet-the-faculty" class="nav-link">
+                            <span>Faculty</span>
+                            <i class="fa-solid fa-chevron-down nav-arrow mobile-only"></i>
+                        </a>
+                        <div class="mobile-accordion-content">
+                            <span class="acc-cat">Our Educators</span>
+                            <a href="/faculty/meet-the-faculty">Meet the Faculty</a>
+                            <a href="/faculty/department-heads">Department Heads</a>
+                            <a href="/faculty/teaching-philosophy">Teaching Philosophy</a>
+                            <span class="acc-cat">Careers</span>
+                            <a href="/faculty/careers/job-openings">Job Openings</a>
+                            <a href="/faculty/careers/why-teach-here">Why Teach Here</a>
+                        </div>
+                    </li>
+
+                    <!-- Community -->
+                    <li class="nav-item has-mega" data-menu="community">
+                        <a href="/community/clubs-activities" class="nav-link">
+                            <span>Community</span>
+                            <i class="fa-solid fa-chevron-down nav-arrow mobile-only"></i>
+                        </a>
+                        <div class="mobile-accordion-content">
+                            <span class="acc-cat">Student Life</span>
+                            <a href="/community/clubs-activities">Clubs & Activities</a>
+                            <a href="/community/athletics">Athletics</a>
+                            <a href="/community/events-calendar">Events Calendar</a>
+                            <span class="acc-cat">Alumni</span>
+                            <a href="/community/alumni-network">Alumni Network</a>
+                            <a href="/community/success-stories">Success Stories</a>
+                            <span class="acc-cat">Parents</span>
+                            <a href="/community/parent-portal">Parent Portal</a>
+                            <a href="/community/newsletter">Newsletter</a>
+                            <a href="/community/volunteer">Volunteer</a>
+                        </div>
+                    </li>
+
+                    <!-- Announcements -->
+                    <li class="nav-item">
+                        <a href="/announcements" class="nav-link">Announcements</a>
+                    </li>
+
+                    <!-- News -->
+                    <li class="nav-item">
+                        <a href="/news" class="nav-link">News</a>
+                    </li>
+
+                    <!-- Scorecard Lookup -->
+                    <li class="nav-item">
+                        <a href="/scorecard" class="nav-link">Scorecards</a>
+                    </li>
+
+                    <!-- Contact -->
+                    <li class="nav-item">
+                        <a href="/#contact" class="nav-link">Contact</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button class="mobile-nav-toggle" id="mobile-toggle" aria-label="Toggle navigation">
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- APPLE.COM PIXEL-ACCURATE FULL-WIDTH MEGA MENU VIEWPORT -->
+        <div class="mega-menu-viewport" id="mega-menu-viewport">
+            
+            <!-- Campus Tour Panel -->
+            <div class="mega-menu-panel" id="panel-campus-tour">
+                <div class="mega-menu-container">
+                    <div class="mega-column">
+                        <span class="mega-category">Explore Campus</span>
+                        <ul class="mega-links">
+                            <li><a href="/campus/overview">Our Campus</a></li>
+                            <li><a href="/campus/classrooms">Classrooms</a></li>
+                            <li><a href="/campus/map">Campus Map</a></li>
+                        </ul>
+                    </div>
+                    <div class="mega-column">
+                        <span class="mega-category">Facilities</span>
+                        <ul class="mega-links">
+                            <li><a href="/campus/dining">Dining & Nutrition</a></li>
+                            <li><a href="/campus/sports">Sports Complex</a></li>
+                            <li><a href="/campus/auditorium">Auditorium & Arts</a></li>
+                        </ul>
+                    </div>
+                    <div class="mega-column">
+                        <span class="mega-category">More</span>
+                        <ul class="mega-links">
+                            <li><a href="/campus/virtual-tour">Virtual Tour Video</a></li>
+                            <li><a href="/admissions/schedule-tour">Book a Visit</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Academics Panel -->
+            <div class="mega-menu-panel" id="panel-academics">
+                <div class="mega-menu-container">
+                    <div class="mega-column">
+                        <span class="mega-category">Programs</span>
+                        <ul class="mega-links">
+                            <li><a href="/academics/stem-robotics">STEM & Robotics</a></li>
+                            <li><a href="/academics/humanities-ethics">Humanities & Ethics</a></li>
+                            <li><a href="/academics/fine-arts">Fine Arts & Sound</a></li>
+                            <li><a href="/academics/venture-incubator">Venture Incubator</a></li>
+                        </ul>
+                    </div>
+                    <div class="mega-column">
+                        <span class="mega-category">Curriculum</span>
+                        <ul class="mega-links">
+                            <li><a href="/academics/grade-levels">Grade Levels</a></li>
+                            <li><a href="/academics/course-catalog">Course Catalog</a></li>
+                            <li><a href="/academics/learning-philosophy">Learning Philosophy</a></li>
+                        </ul>
+                    </div>
+                    <div class="mega-column">
+                        <span class="mega-category">Resources</span>
+                        <ul class="mega-links">
+                            <li><a href="/academics/library">Library</a></li>
+                            <li><a href="/academics/research-labs">Research Labs</a></li>
+                            <li><a href="/academics/study-abroad">Study Abroad</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admissions Panel -->
+            <div class="mega-menu-panel" id="panel-admissions">
+                <div class="mega-menu-container">
+                    <div class="mega-column">
+                        <span class="mega-category">Apply</span>
+                        <ul class="mega-links">
+                            <li><a href="/admissions/how-to-apply">How to Apply</a></li>
+                            <li><a href="/admissions/timeline">Admissions Timeline</a></li>
+                            <li><a href="/admissions/tuition-financial-aid">Tuition & Financial Aid</a></li>
+                        </ul>
+                    </div>
+                    <div class="mega-column">
+                        <span class="mega-category">Visit Us</span>
+                        <ul class="mega-links">
+                            <li><a href="/admissions/schedule-tour">Schedule a Tour</a></li>
+                            <li><a href="/admissions/open-house">Open House Events</a></li>
+                            <li><a href="/admissions/virtual-info-sessions">Virtual Info Sessions</a></li>
+                        </ul>
+                    </div>
+                    <div class="mega-column">
+                        <span class="mega-category">For Families</span>
+                        <ul class="mega-links">
+                            <li><a href="/admissions/faqs">FAQs</a></li>
+                            <li><a href="/admissions/scholarships">Scholarship Programs</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Faculty Panel -->
+            <div class="mega-menu-panel" id="panel-faculty">
+                <div class="mega-menu-container">
+                    <div class="mega-column">
+                        <span class="mega-category">Our Educators</span>
+                        <ul class="mega-links">
+                            <li><a href="/faculty/meet-the-faculty">Meet the Faculty</a></li>
+                            <li><a href="/faculty/department-heads">Department Heads</a></li>
+                            <li><a href="/faculty/teaching-philosophy">Teaching Philosophy</a></li>
+                        </ul>
+                    </div>
+                    <div class="mega-column">
+                        <span class="mega-category">Careers</span>
+                        <ul class="mega-links">
+                            <li><a href="/faculty/careers/job-openings">Job Openings</a></li>
+                            <li><a href="/faculty/careers/why-teach-here">Why Teach Here</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Community Panel -->
+            <div class="mega-menu-panel" id="panel-community">
+                <div class="mega-menu-container">
+                    <div class="mega-column">
+                        <span class="mega-category">Student Life</span>
+                        <ul class="mega-links">
+                            <li><a href="/community/clubs-activities">Clubs & Activities</a></li>
+                            <li><a href="/community/athletics">Athletics</a></li>
+                            <li><a href="/community/events-calendar">Events Calendar</a></li>
+                        </ul>
+                    </div>
+                    <div class="mega-column">
+                        <span class="mega-category">Alumni</span>
+                        <ul class="mega-links">
+                            <li><a href="/community/alumni-network">Alumni Network</a></li>
+                            <li><a href="/community/success-stories">Success Stories</a></li>
+                        </ul>
+                    </div>
+                    <div class="mega-column">
+                        <span class="mega-category">Parents</span>
+                        <ul class="mega-links">
+                            <li><a href="/community/parent-portal">Parent Portal</a></li>
+                            <li><a href="/community/newsletter">Newsletter</a></li>
+                            <li><a href="/community/volunteer">Volunteer</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const banner = document.getElementById('global-announcement-banner');
+            const closeBtn = document.getElementById('dismiss-announcement-btn');
+            
+            if (banner) {
+                // Check sessionStorage for dismissal
+                if (sessionStorage.getItem('dismissed_announcement_banner') === 'true') {
+                    banner.style.display = 'none';
+                }
+
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', () => {
+                        banner.style.display = 'none';
+                        sessionStorage.setItem('dismissed_announcement_banner', 'true');
+                    });
+                }
+
+                // Auto-rotate announcement items if multiple exist
+                const items = banner.querySelectorAll('.banner-item');
+                if (items.length > 1) {
+                    let currentIndex = 0;
+                    setInterval(() => {
+                        items[currentIndex].classList.remove('active');
+                        currentIndex = (currentIndex + 1) % items.length;
+                        items[currentIndex].classList.add('active');
+                    }, 5000);
+                }
+            }
+        });
+    </script>
+
+    <!-- Main Content Area -->
+    <main id="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Site Footer -->
+    <footer class="site-footer">
+        <div class="footer-top">
+            <div class="container footer-grid">
+                <!-- Column 1: Brand & Tagline & Social Icons -->
+                <div class="footer-col brand-col">
+                    <a href="/" class="brand-logo footer-logo">
+                        <div class="logo-mark">EA</div>
+                        <div class="logo-text">
+                            <span class="brand-name">EXCELLENCE</span>
+                            <span class="brand-sub">ACADEMY</span>
+                        </div>
+                    </a>
+                    <p class="footer-tagline">
+                        Cultivating intellectual curiosity, ethical leadership, and creative mastery in tomorrow's global pioneers.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Experience Links -->
+                <div class="footer-col">
+                    <h4 class="footer-heading">Experience</h4>
+                    <ul class="footer-links">
+                        <li><a href="#sequence-experience"><i class="fa-solid fa-angle-right"></i> Campus Tour</a></li>
+                        <li><a href="#sequence-experience"><i class="fa-solid fa-angle-right"></i> Dining & Organic Kitchens</a></li>
+                        <li><a href="#sequence-experience"><i class="fa-solid fa-angle-right"></i> Athletic Complex</a></li>
+                        <li><a href="#sequence-experience"><i class="fa-solid fa-angle-right"></i> Acoustic Auditorium</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Academics Links -->
+                <div class="footer-col">
+                    <h4 class="footer-heading">Academics</h4>
+                    <ul class="footer-links">
+                        <li><a href="#academics"><i class="fa-solid fa-angle-right"></i> STEM & Robotics</a></li>
+                        <li><a href="#academics"><i class="fa-solid fa-angle-right"></i> Humanities & Ethics</a></li>
+                        <li><a href="#academics"><i class="fa-solid fa-angle-right"></i> Fine Arts & Music</a></li>
+                        <li><a href="#academics"><i class="fa-solid fa-angle-right"></i> Global Leadership</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Contact & Visit -->
+                <div class="footer-col">
+                    <h4 class="footer-heading">Contact & Visit</h4>
+                    <div class="footer-contact-list">
+                        <div class="footer-contact-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>100 Excellence Boulevard, Academic Heights</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>admissions@excellenceacademy.edu</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>+1 (800) 555-EXCELLENCE</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container footer-bottom-flex">
+                <p class="copyright">&copy; 2026 Excellence Academy. All rights reserved.</p>
+                <div class="legal-links">
+                    <a href="#">Privacy Policy</a>
+                    <span class="legal-sep">•</span>
+                    <a href="#">Terms of Service</a>
+                    <span class="legal-sep">•</span>
+                    <a href="#">Accessibility</a>
+                </div>
+                <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+                    <i class="fa-solid fa-arrow-up"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GSAP & ScrollTrigger Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Main JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

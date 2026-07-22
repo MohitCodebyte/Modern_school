@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Smart Classrooms — Excellence Academy{% endblock %}
+
+{% block content %}
+<section class="section-padding" style="padding-top: 10rem; min-height: 80vh;">
+    <div class="container">
+        <div class="section-header text-center">
+            <span class="section-subtitle">Active Learning Suites</span>
+            <h2 class="section-title">Technology-Infused Learning Spaces</h2>
+            <p class="section-description">
+                Every classroom features interactive 4K displays, ergonomic furniture, spatial acoustic treatments, and high-speed fiber connectivity.
+            </p>
+        </div>
+
+        <!-- Component Grid -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3.5rem;">
+            
+            <div class="glass-card scroll-reveal" style="padding: 2.25rem; display: flex; flex-direction: column;">
+                <div style="width: 52px; height: 52px; background: rgba(10, 25, 47, 0.05); color: var(--accent-primary); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 1.25rem;">
+                    <i class="fa-solid fa-desktop"></i>
+                </div>
+                <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text-primary);">Interactive 4K Displays</h3>
+                <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin-top: auto;">Real-time digital annotation and collaborative student canvas sharing.</p>
+            </div>
+            <div class="glass-card scroll-reveal" style="padding: 2.25rem; display: flex; flex-direction: column;">
+                <div style="width: 52px; height: 52px; background: rgba(10, 25, 47, 0.05); color: var(--accent-primary); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 1.25rem;">
+                    <i class="fa-solid fa-volume-high"></i>
+                </div>
+                <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text-primary);">Spatial Acoustics</h3>
+                <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin-top: auto;">Engineered sound baffling ensuring crisp teacher audibility across all seats.</p>
+            </div>
+            <div class="glass-card scroll-reveal" style="padding: 2.25rem; display: flex; flex-direction: column;">
+                <div style="width: 52px; height: 52px; background: rgba(10, 25, 47, 0.05); color: var(--accent-primary); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 1.25rem;">
+                    <i class="fa-solid fa-sliders"></i>
+                </div>
+                <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text-primary);">Flex-Furniture Layouts</h3>
+                <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin-top: auto;">Modular desks supporting rapid transition between lecture and group work.</p>
+            </div>
+        </div>
+
+        <!-- Bottom CTA -->
+        <div class="text-center" style="margin-top: 4rem;">
+            <a href="/admissions/schedule-tour" class="btn btn-primary btn-lg btn-glow">
+                <span>Book a Classroom Visit</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

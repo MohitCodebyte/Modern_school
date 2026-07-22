@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Virtual Tour — Excellence Academy{% endblock %}
+
+{% block content %}
+<section class="section-padding" style="padding-top: 10rem; min-height: 80vh;">
+    <div class="container">
+        <div class="section-header text-center">
+            <span class="section-subtitle">Digital Campus Experience</span>
+            <h2 class="section-title">Explore Excellence Academy Virtually</h2>
+            <p class="section-description">
+                Immerse yourself in 360-degree interactive video walkthroughs of our campus grounds, labs, and athletic fields.
+            </p>
+        </div>
+
+        <!-- Component Grid -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3.5rem;">
+            
+            <div class="glass-card scroll-reveal" style="padding: 2.25rem; display: flex; flex-direction: column;">
+                <div style="width: 52px; height: 52px; background: rgba(10, 25, 47, 0.05); color: var(--accent-primary); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 1.25rem;">
+                    <i class="fa-solid fa-vr-cardboard"></i>
+                </div>
+                <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text-primary);">360 Degree Views</h3>
+                <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin-top: auto;">Explore full 360-degree panoramas of key campus buildings.</p>
+            </div>
+            <div class="glass-card scroll-reveal" style="padding: 2.25rem; display: flex; flex-direction: column;">
+                <div style="width: 52px; height: 52px; background: rgba(10, 25, 47, 0.05); color: var(--accent-primary); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 1.25rem;">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text-primary);">Live Student Guides</h3>
+                <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin-top: auto;">Interactive commentary recorded by current student ambassadors.</p>
+            </div>
+            <div class="glass-card scroll-reveal" style="padding: 2.25rem; display: flex; flex-direction: column;">
+                <div style="width: 52px; height: 52px; background: rgba(10, 25, 47, 0.05); color: var(--accent-primary); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 1.25rem;">
+                    <i class="fa-solid fa-flask"></i>
+                </div>
+                <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text-primary);">Lab Walkthroughs</h3>
+                <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin-top: auto;">Peek inside active robotics labs, sound studios, and solar observatories.</p>
+            </div>
+        </div>
+
+        <!-- Bottom CTA -->
+        <div class="text-center" style="margin-top: 4rem;">
+            <a href="/admissions/schedule-tour" class="btn btn-primary btn-lg btn-glow">
+                <span>Book an In-Person Tour</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

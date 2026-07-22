@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Sports Complex — Excellence Academy{% endblock %}
+
+{% block content %}
+<section class="section-padding" style="padding-top: 10rem; min-height: 80vh;">
+    <div class="container">
+        <div class="section-header text-center">
+            <span class="section-subtitle">Athletic Excellence</span>
+            <h2 class="section-title">Championship Facilities & Aquatic Arenas</h2>
+            <p class="section-description">
+                A 100,000 sq ft athletic complex featuring an Olympic 50m pool, indoor hardwood arenas, and high-performance training suites.
+            </p>
+        </div>
+
+        <!-- Component Grid -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3.5rem;">
+            
+            <div class="glass-card scroll-reveal" style="padding: 2.25rem; display: flex; flex-direction: column;">
+                <div style="width: 52px; height: 52px; background: rgba(10, 25, 47, 0.05); color: var(--accent-primary); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 1.25rem;">
+                    <i class="fa-solid fa-water"></i>
+                </div>
+                <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text-primary);">Olympic Aquatic Center</h3>
+                <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin-top: auto;">8-lane heated competition pool with underwater telemetry cameras.</p>
+            </div>
+            <div class="glass-card scroll-reveal" style="padding: 2.25rem; display: flex; flex-direction: column;">
+                <div style="width: 52px; height: 52px; background: rgba(10, 25, 47, 0.05); color: var(--accent-primary); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 1.25rem;">
+                    <i class="fa-solid fa-dumbbell"></i>
+                </div>
+                <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text-primary);">Performance Gym</h3>
+                <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin-top: auto;">Strength, agility, and biometric conditioning coached by former pros.</p>
+            </div>
+            <div class="glass-card scroll-reveal" style="padding: 2.25rem; display: flex; flex-direction: column;">
+                <div style="width: 52px; height: 52px; background: rgba(10, 25, 47, 0.05); color: var(--accent-primary); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 1.25rem;">
+                    <i class="fa-solid fa-flag-checkered"></i>
+                </div>
+                <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text-primary);">Varsity Stadium</h3>
+                <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin-top: auto;">All-weather turf field with 3,000-seat grandstand and LED stadium lights.</p>
+            </div>
+        </div>
+
+        <!-- Bottom CTA -->
+        <div class="text-center" style="margin-top: 4rem;">
+            <a href="/community/athletics" class="btn btn-primary btn-lg btn-glow">
+                <span>Discover Athletics</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,528 @@
+{% extends "base.html" %}
+
+{% block title %}Official Student Marksheet — Excellence Academy{% endblock %}
+
+{% block content %}
+<style>
+    /* MARKSHEET CERTIFICATE STYLING */
+    .printable-marksheet {
+        background: #FFFFFF;
+        border: 2px solid #0A192F;
+        border-radius: var(--radius-lg);
+        padding: 3rem 3.5rem;
+        box-shadow: var(--shadow-lg);
+        position: relative;
+        color: #111827;
+        margin-top: 2rem;
+    }
+
+    .marksheet-inner-border {
+        border: 1px solid rgba(10, 25, 47, 0.15);
+        padding: 2rem;
+        border-radius: var(--radius-md);
+    }
+
+    .marksheet-header {
+        text-align: center;
+        border-bottom: 2px solid #0A192F;
+        padding-bottom: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .marksheet-logo {
+        width: 54px;
+        height: 54px;
+        background: #0A192F;
+        color: #FFFFFF;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-heading);
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 0 auto 0.75rem auto;
+    }
+
+    .marksheet-school-name {
+        font-family: var(--font-heading);
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: #0A192F;
+        letter-spacing: 0.04em;
+        margin-bottom: 0.25rem;
+    }
+
+    .marksheet-subtitle {
+        font-family: var(--font-accent);
+        font-size: 0.9rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        color: var(--accent-secondary);
+    }
+
+    .student-info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem 3rem;
+        background: #F8FAFC;
+        padding: 1.5rem;
+        border-radius: var(--radius-md);
+        border: 1px solid #E2E8F0;
+        margin-bottom: 2rem;
+    }
+
+    .info-item {
+        display: flex;
+        font-size: 0.95rem;
+    }
+
+    .info-label {
+        font-weight: 700;
+        color: #475569;
+        width: 140px;
+        flex-shrink: 0;
+    }
+
+    .info-val {
+        font-weight: 600;
+        color: #0F172A;
+    }
+
+    .marks-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 2rem;
+    }
+
+    .marks-table th, .marks-table td {
+        padding: 1rem 1.25rem;
+        text-align: left;
+        border: 1px solid #CBD5E1;
+        font-size: 0.95rem;
+    }
+
+    .marks-table th {
+        background: #0A192F;
+        color: #FFFFFF;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.05em;
+    }
+
+    .marks-table tbody tr:nth-child(even) {
+        background: #F8FAFC;
+    }
+
+    .marks-summary-box {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+        background: #F1F5F9;
+        padding: 1.5rem;
+        border-radius: var(--radius-md);
+        border: 1px solid #CBD5E1;
+        margin-bottom: 2.5rem;
+        text-align: center;
+    }
+
+    .summary-stat-val {
+        font-family: var(--font-heading);
+        font-size: 1.75rem;
+        font-weight: 800;
+        color: #0A192F;
+    }
+
+    .summary-stat-lbl {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: #64748B;
+        letter-spacing: 0.08em;
+    }
+
+    .marksheet-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-top: 3.5rem;
+        padding-top: 1rem;
+    }
+
+    .sig-block {
+        text-align: center;
+        width: 200px;
+    }
+
+    .sig-line {
+        border-top: 1px solid #0F172A;
+        margin-bottom: 0.5rem;
+    }
+
+    .sig-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #475569;
+        text-transform: uppercase;
+    }
+
+    /* SCREEN RESPONSIVE STYLES */
+    @media screen and (max-width: 768px) {
+        .printable-marksheet {
+            padding: 1.5rem 1rem;
+        }
+        .marksheet-inner-border {
+            padding: 1rem;
+        }
+        .student-info-grid {
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+        .marks-summary-box {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        .marksheet-footer {
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+        .marksheet-school-name {
+            font-size: 1.6rem;
+        }
+    }
+    @media screen and (max-width: 480px) {
+        .marks-summary-box {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* PRINT STYLESHEET FOR PERFECT SINGLE-PAGE A4 FIT */
+    @media print {
+        @page {
+            size: A4 portrait;
+            margin: 8mm;
+        }
+
+        html, body {
+            background: #FFFFFF !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            height: auto !important;
+        }
+
+        #global-announcement-banner,
+        #main-header,
+        .site-footer,
+        .scorecard-lookup-card,
+        .print-actions-bar,
+        .section-header,
+        .back-to-top,
+        #experience-preloader {
+            display: none !important;
+        }
+
+        .scorecard-section {
+            padding: 0 !important;
+            margin: 0 !important;
+            min-height: auto !important;
+        }
+
+        .scorecard-results, .container {
+            max-width: 100% !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
+        .printable-marksheet {
+            border: 2px solid #0A192F !important;
+            box-shadow: none !important;
+            margin: 0 auto !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            padding: 1rem !important;
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+            box-sizing: border-box !important;
+        }
+
+        .marksheet-inner-border {
+            padding: 1rem !important;
+            border-color: #0A192F !important;
+        }
+
+        .marksheet-header {
+            padding-bottom: 0.75rem !important;
+            margin-bottom: 1rem !important;
+            border-bottom-width: 2px !important;
+        }
+
+        .marksheet-logo {
+            width: 40px !important;
+            height: 40px !important;
+            font-size: 1.1rem !important;
+            margin-bottom: 0.35rem !important;
+        }
+
+        .marksheet-school-name {
+            font-size: 1.75rem !important;
+            margin-bottom: 0.15rem !important;
+        }
+
+        .marksheet-subtitle {
+            font-size: 0.75rem !important;
+        }
+
+        .student-info-grid {
+            padding: 0.75rem 1rem !important;
+            margin-bottom: 1rem !important;
+            gap: 0.5rem 1.5rem !important;
+            background: #F8FAFC !important;
+            border-color: #CBD5E1 !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .info-item {
+            font-size: 0.85rem !important;
+        }
+
+        .info-label {
+            width: 120px !important;
+        }
+
+        .marks-table {
+            margin-bottom: 1rem !important;
+        }
+
+        .marks-table th, .marks-table td {
+            padding: 0.5rem 0.75rem !important;
+            font-size: 0.85rem !important;
+            border-color: #94A3B8 !important;
+        }
+
+        .marks-table th {
+            background: #0A192F !important;
+            color: #FFFFFF !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .marks-summary-box {
+            padding: 0.75rem 1rem !important;
+            margin-bottom: 1rem !important;
+            gap: 0.5rem !important;
+            background: #F1F5F9 !important;
+            border-color: #CBD5E1 !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .summary-stat-val {
+            font-size: 1.35rem !important;
+        }
+
+        .summary-stat-lbl {
+            font-size: 0.7rem !important;
+        }
+
+        .marksheet-footer {
+            margin-top: 1.75rem !important;
+            padding-top: 0.5rem !important;
+        }
+
+        .sig-block {
+            width: 180px !important;
+        }
+
+        .sig-line {
+            margin-bottom: 0.35rem !important;
+            border-color: #0A192F !important;
+        }
+
+        .sig-title {
+            font-size: 0.75rem !important;
+        }
+    }
+</style>
+
+<section class="section-padding scorecard-section" style="padding-top: 10rem; min-height: 85vh;">
+    <div class="container" style="max-width: 950px;">
+        <div class="section-header text-center">
+            <span class="section-subtitle">Parent & Student Portal</span>
+            <h2 class="section-title">Academic <span class="text-gradient">Scorecard Lookup</span></h2>
+            <p class="section-description">
+                Enter the exact Student Name and Roll Number / Student ID to retrieve official report card statements.
+            </p>
+        </div>
+
+        <!-- Lookup Form -->
+        <div class="scorecard-lookup-card glass-card" style="padding: 2.5rem; margin-top: 2.5rem;">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                {% for category, message in messages %}
+                  <div class="alert alert-{{ category }}" style="padding: 0.85rem 1.25rem; border-radius: var(--radius-md); margin-bottom: 1.5rem; background: rgba(220, 38, 38, 0.08); color: #DC2626; border: 1px solid rgba(220, 38, 38, 0.2); font-weight: 500;">
+                    <i class="fa-solid fa-triangle-exclamation"></i> {{ message }}
+                  </div>
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('scorecard_lookup') }}" method="POST" class="form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                <div class="form-group" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <label for="student_name" style="font-weight: 600; font-size: 0.9rem; color: var(--text-primary);">
+                        <i class="fa-solid fa-user"></i> Student Full Name <span style="color: red;">*</span>
+                    </label>
+                    <input type="text" id="student_name" name="student_name" value="{{ student_name }}" placeholder="e.g. Aria Montgomery" required style="padding: 0.85rem 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: var(--bg-surface); font-family: var(--font-body);">
+                </div>
+
+                <div class="form-group" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <label for="student_id" style="font-weight: 600; font-size: 0.9rem; color: var(--text-primary);">
+                        <i class="fa-solid fa-id-card"></i> Roll Number / Student ID <span style="color: red;">*</span>
+                    </label>
+                    <input type="text" id="student_id" name="student_id" value="{{ student_id }}" placeholder="e.g. EA-2026-042" required style="padding: 0.85rem 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: var(--bg-surface); font-family: var(--font-body);">
+                </div>
+
+                <div class="form-group" style="grid-column: 1 / -1; margin-top: 0.5rem;">
+                    <button type="submit" class="btn btn-primary btn-lg btn-glow" style="width: 100%;">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Retrieve Official Marksheet</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Results Display -->
+        {% if searched %}
+        <div class="scorecard-results" style="margin-top: 3rem;">
+            {% if report_cards %}
+                {% for card in report_cards %}
+                <!-- Print Actions Bar -->
+                <div class="print-actions-bar" style="display: flex; justify-content: flex-end; margin-bottom: 1rem;">
+                    <button onclick="window.print();" class="btn btn-primary btn-glow">
+                        <i class="fa-solid fa-print"></i>
+                        <span>Print / Download Official Marksheet (PDF)</span>
+                    </button>
+                </div>
+
+                <!-- Printable Marksheet Certificate Card -->
+                <div class="printable-marksheet" id="printable-marksheet-card">
+                    <div class="marksheet-inner-border">
+
+                        <!-- Letterhead Header -->
+                        <div class="marksheet-header">
+                            <div class="marksheet-logo">EA</div>
+                            <h1 class="marksheet-school-name">EXCELLENCE ACADEMY</h1>
+                            <div class="marksheet-subtitle">STATEMENT OF MARKS &bull; OFFICIAL REPORT CARD</div>
+                            <div style="font-size: 0.9rem; color: #475569; font-weight: 600; margin-top: 0.35rem;">
+                                {{ card.term }}
+                            </div>
+                        </div>
+
+                        <!-- Student Details Grid -->
+                        <div class="student-info-grid">
+                            <div class="info-item">
+                                <span class="info-label">Student Name:</span>
+                                <span class="info-val">{{ card.student_name }}</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Roll Number:</span>
+                                <span class="info-val">{{ card.roll_number }}</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Class / Grade:</span>
+                                <span class="info-val">{{ card.grade_class }}</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Date of Issue:</span>
+                                <span class="info-val">{{ card.date_of_issue.strftime('%B %d, %Y') }}</span>
+                            </div>
+                        </div>
+
+                        <!-- Subject Marks Table -->
+                        <div class="table-responsive">
+                            <table class="marks-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 60px; text-align: center;">S.No</th>
+                                        <th>Subject Name</th>
+                                        <th style="text-align: center;">Max Marks</th>
+                                        <th style="text-align: center;">Marks Obtained</th>
+                                        <th style="text-align: center;">Grade</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for sub in card.subjects %}
+                                    <tr>
+                                        <td style="text-align: center; font-weight: 700; color: #64748B;">{{ loop.index }}</td>
+                                        <td><strong>{{ sub.subject_name }}</strong></td>
+                                        <td style="text-align: center;">{{ sub.max_marks | int }}</td>
+                                        <td style="text-align: center; font-weight: 700; color: #0A192F;">{{ sub.obtained_marks | int }}</td>
+                                        <td style="text-align: center;">
+                                            <span style="font-weight: 800; color: var(--accent-primary);">{{ sub.grade or sub.calculate_grade() }}</span>
+                                        </td>
+                                    </tr>
+                                    {% else %}
+                                    <tr><td colspan="5" class="text-center text-muted">No subject marks recorded.</td></tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Summary Statistics -->
+                        <div class="marks-summary-box">
+                            <div>
+                                <div class="summary-stat-val">{{ card.total_obtained | int }} / {{ card.total_max | int }}</div>
+                                <div class="summary-stat-lbl">Grand Total</div>
+                            </div>
+                            <div>
+                                <div class="summary-stat-val" style="color: var(--accent-primary);">{{ card.percentage }}%</div>
+                                <div class="summary-stat-lbl">Percentage</div>
+                            </div>
+                            <div>
+                                <div class="summary-stat-val" style="color: #10B981;">{{ card.overall_grade }}</div>
+                                <div class="summary-stat-lbl">Overall Grade</div>
+                            </div>
+                            <div>
+                                <div class="summary-stat-val" style="font-size: 1.2rem; line-height: 2.2rem; color: #0EA5E9;">{{ card.division }}</div>
+                                <div class="summary-stat-lbl">Result / Division</div>
+                            </div>
+                        </div>
+
+                        {% if card.remarks %}
+                        <!-- Remarks Block -->
+                        <div style="background: #F8FAFC; padding: 1.25rem; border-radius: var(--radius-md); border-left: 4px solid var(--accent-primary); margin-bottom: 2.5rem;">
+                            <strong style="font-size: 0.85rem; text-transform: uppercase; color: #475569; display: block; margin-bottom: 0.25rem;">Principal / Teacher Remarks:</strong>
+                            <p style="font-size: 0.95rem; color: #1E293B; font-style: italic;">"{{ card.remarks }}"</p>
+                        </div>
+                        {% endif %}
+
+                        <!-- Footer Signature Blocks -->
+                        <div class="marksheet-footer">
+                            <div class="sig-block">
+                                <div class="sig-line"></div>
+                                <div class="sig-title">Class Teacher Signature</div>
+                            </div>
+                            <div class="sig-block">
+                                <div class="sig-line"></div>
+                                <div class="sig-title">Principal / Controller of Exams</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+            <div class="text-center glass-card" style="padding: 3.5rem;">
+                <i class="fa-solid fa-folder-open" style="font-size: 3rem; color: var(--text-muted); margin-bottom: 1rem;"></i>
+                <h4 style="font-size: 1.25rem; font-weight: 700;">No Report Card Found</h4>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">No statement of marks found matching student name "<strong>{{ student_name }}</strong>" and roll number "<strong>{{ student_id }}</strong>". Please verify the student ID and name spelling.</p>
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

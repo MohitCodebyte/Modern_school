@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} — Excellence Academy Journal{% endblock %}
+
+{% block content %}
+<section class="section-padding news-detail-section" style="padding-top: 10rem;">
+    <div class="container" style="max-width: 900px;">
+        <a href="/news" class="btn btn-outline btn-sm" style="margin-bottom: 2rem;">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Back to All News</span>
+        </a>
+
+        <div class="news-article-card glass-card" style="padding: 3rem;">
+            <div class="article-meta" style="margin-bottom: 1.5rem;">
+                <span class="badge" style="background: rgba(10,25,47,0.06); padding: 0.35rem 0.85rem; border-radius: var(--radius-full); font-size: 0.8rem; font-weight: 600; color: var(--accent-secondary);">
+                    <i class="fa-regular fa-calendar"></i> {{ post.published_at.strftime('%B %d, %Y') }}
+                </span>
+            </div>
+
+            <h1 class="article-title" style="font-size: 2.5rem; font-weight: 700; color: var(--text-primary); margin-bottom: 2rem; line-height: 1.2;">
+                {{ post.title }}
+            </h1>
+
+            {% if post.image_url %}
+            <div class="article-image" style="margin-bottom: 2.5rem; border-radius: var(--radius-lg); overflow: hidden;">
+                <img src="{{ post.image_url }}" alt="{{ post.title }}" style="width: 100%; height: auto; max-height: 480px; object-fit: cover;">
+            </div>
+            {% endif %}
+
+            {% if post.video_url %}
+            <div class="article-video" style="margin-bottom: 2.5rem; border-radius: var(--radius-lg); overflow: hidden; background: #000;">
+                {% if 'youtube.com' in post.video_url or 'youtu.be' in post.video_url %}
+                <iframe src="{{ post.video_url.replace('watch?v=', 'embed/') }}" style="width: 100%; height: 450px; border: none;" allowfullscreen></iframe>
+                {% else %}
+                <video src="{{ post.video_url }}" controls style="width: 100%; height: auto; max-height: 480px;"></video>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            <div class="article-content" style="font-size: 1.1rem; line-height: 1.8; color: var(--text-secondary); white-space: pre-line;">
+                {{ post.content }}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

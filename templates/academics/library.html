@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Library & Knowledge Commons — Excellence Academy{% endblock %}
+
+{% block content %}
+<section class="section-padding" style="padding-top: 10rem; min-height: 80vh;">
+    <div class="container">
+        <div class="section-header text-center">
+            <span class="section-subtitle">Wisdom Vault</span>
+            <h2 class="section-title">40,000 Volumes & Digital Research Portals</h2>
+            <p class="section-description">
+                A serene multi-level library featuring quiet study pods, rare manuscript archives, and subscriptions to top academic journal databases.
+            </p>
+        </div>
+
+        <!-- Component Grid -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3.5rem;">
+            
+            <div class="glass-card scroll-reveal" style="padding: 2.25rem; display: flex; flex-direction: column;">
+                <div style="width: 52px; height: 52px; background: rgba(10, 25, 47, 0.05); color: var(--accent-primary); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 1.25rem;">
+                    <i class="fa-solid fa-book-bookmark"></i>
+                </div>
+                <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text-primary);">40,000+ Physical Volumes</h3>
+                <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin-top: auto;">Curated collection spanning literature, science, history, and philosophy.</p>
+            </div>
+            <div class="glass-card scroll-reveal" style="padding: 2.25rem; display: flex; flex-direction: column;">
+                <div style="width: 52px; height: 52px; background: rgba(10, 25, 47, 0.05); color: var(--accent-primary); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 1.25rem;">
+                    <i class="fa-solid fa-globe"></i>
+                </div>
+                <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text-primary);">Global Journal Access</h3>
+                <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin-top: auto;">JSTOR, IEEE Xplore, and PubMed access for all enrolled students.</p>
+            </div>
+            <div class="glass-card scroll-reveal" style="padding: 2.25rem; display: flex; flex-direction: column;">
+                <div style="width: 52px; height: 52px; background: rgba(10, 25, 47, 0.05); color: var(--accent-primary); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 1.25rem;">
+                    <i class="fa-solid fa-user-lock"></i>
+                </div>
+                <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text-primary);">Quiet Study Pods</h3>
+                <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin-top: auto;">Acoustically isolated glass pods for deep individual concentration.</p>
+            </div>
+        </div>
+
+        <!-- Bottom CTA -->
+        <div class="text-center" style="margin-top: 4rem;">
+            <a href="/campus/overview" class="btn btn-primary btn-lg btn-glow">
+                <span>Explore Campus Facilities</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

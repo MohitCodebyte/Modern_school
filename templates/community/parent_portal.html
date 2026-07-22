@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Parent Portal — Excellence Academy{% endblock %}
+
+{% block content %}
+<section class="section-padding" style="padding-top: 10rem; min-height: 80vh;">
+    <div class="container">
+        <div class="section-header text-center">
+            <span class="section-subtitle">Family Engagement</span>
+            <h2 class="section-title">Real-Time Student Progress & Communication</h2>
+            <p class="section-description">
+                A secure digital dashboard where parents can review academic progress, communicate with faculty advisors, and manage lunch balances.
+            </p>
+        </div>
+
+        <!-- Component Grid -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3.5rem;">
+            
+            <div class="glass-card scroll-reveal" style="padding: 2.25rem; display: flex; flex-direction: column;">
+                <div style="width: 52px; height: 52px; background: rgba(10, 25, 47, 0.05); color: var(--accent-primary); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 1.25rem;">
+                    <i class="fa-solid fa-chart-pie"></i>
+                </div>
+                <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text-primary);">Academic Progress Reports</h3>
+                <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin-top: auto;">Real-time visibility into coursework, assignments, and term grades.</p>
+            </div>
+            <div class="glass-card scroll-reveal" style="padding: 2.25rem; display: flex; flex-direction: column;">
+                <div style="width: 52px; height: 52px; background: rgba(10, 25, 47, 0.05); color: var(--accent-primary); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 1.25rem;">
+                    <i class="fa-solid fa-message"></i>
+                </div>
+                <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text-primary);">Advisor Messaging</h3>
+                <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin-top: auto;">Direct encrypted messaging with your child's faculty advisor.</p>
+            </div>
+            <div class="glass-card scroll-reveal" style="padding: 2.25rem; display: flex; flex-direction: column;">
+                <div style="width: 52px; height: 52px; background: rgba(10, 25, 47, 0.05); color: var(--accent-primary); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 1.25rem;">
+                    <i class="fa-solid fa-calendar"></i>
+                </div>
+                <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text-primary);">Event Calendar Sync</h3>
+                <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin-top: auto;">Sync school holidays, exam schedules, and varsity games to your personal calendar.</p>
+            </div>
+        </div>
+
+        <!-- Bottom CTA -->
+        <div class="text-center" style="margin-top: 4rem;">
+            <a href="/scorecard" class="btn btn-primary btn-lg btn-glow">
+                <span>Access Student Marksheet</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

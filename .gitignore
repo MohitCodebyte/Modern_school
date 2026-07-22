@@ -1,0 +1,9 @@
+school.db
+.env
+instance/
+static/uploads/*
+!static/uploads/.gitkeep
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/

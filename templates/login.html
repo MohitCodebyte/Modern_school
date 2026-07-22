@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login — Excellence Academy CMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="light-theme" style="display: flex; align-items: center; justify-content: center; min-height: 100vh; background: var(--bg-main);">
+
+    <div class="login-wrapper" style="width: 100%; max-width: 440px; padding: 2rem;">
+        <div class="login-card glass-card" style="padding: 3rem 2.5rem;">
+            <div class="text-center" style="margin-bottom: 2.5rem;">
+                <div class="logo-mark" style="width: 56px; height: 56px; font-size: 1.4rem; margin: 0 auto 1.25rem auto;">EA</div>
+                <h1 style="font-family: var(--font-heading); font-size: 1.85rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem;">Admin Portal</h1>
+                <p style="font-size: 0.9rem; color: var(--text-secondary);">Excellence Academy CMS Portal</p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                {% for category, message in messages %}
+                  <div class="alert" style="padding: 0.85rem 1.25rem; border-radius: var(--radius-md); margin-bottom: 1.75rem; font-size: 0.875rem; font-weight: 500;
+                      {% if category == 'error' %}background: rgba(220, 38, 38, 0.08); color: #DC2626; border: 1px solid rgba(220, 38, 38, 0.2);{% else %}background: rgba(16, 185, 129, 0.08); color: #10B981; border: 1px solid rgba(16, 185, 129, 0.2);{% endif %}">
+                      <i class="fa-solid {% if category == 'error' %}fa-triangle-exclamation{% else %}fa-circle-check{% endif %}"></i> {{ message }}
+                  </div>
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('admin.login') }}" method="POST" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <div class="form-group" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <label for="username" style="font-weight: 600; font-size: 0.875rem; color: var(--text-primary);">
+                        <i class="fa-solid fa-user"></i> Username
+                    </label>
+                    <input type="text" id="username" name="username" placeholder="Enter admin username" required autofocus style="padding: 0.875rem 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: var(--bg-surface); font-family: var(--font-body); font-size: 0.95rem;">
+                </div>
+
+                <div class="form-group" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <label for="password" style="font-weight: 600; font-size: 0.875rem; color: var(--text-primary);">
+                        <i class="fa-solid fa-lock"></i> Password
+                    </label>
+                    <input type="password" id="password" name="password" placeholder="Enter admin password" required style="padding: 0.875rem 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: var(--bg-surface); font-family: var(--font-body); font-size: 0.95rem;">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-glow" style="width: 100%; margin-top: 0.5rem; padding: 1rem;">
+                    <span>Log In to Dashboard</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,527 @@
+{% extends 'base.html' %}
+
+{% block title %}Excellence Academy — World-Class Education & Character Leadership{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION WITH ACTUAL CAMPUS BACKGROUND IMAGE -->
+<section id="hero" class="hero-section">
+    <!-- Static Campus Background Image (First frame from /static/images/school/) -->
+    <div class="hero-bg-image" style="background-image: url('/static/images/school/ezgif-frame-001.jpg');"></div>
+    <!-- Premium Translucent Light Overlay for Contrast & Readability -->
+    <div class="hero-bg-overlay"></div>
+
+    <div class="container hero-container">
+        <div class="hero-badge fade-up">
+            <span class="badge-dot"></span>
+            <span>Admissions Open for Academic Year 2026-2027</span>
+        </div>
+        
+        <!-- Premium Concise Headline -->
+        <h1 class="hero-title fade-up">
+            Cultivating Character. <br>
+            Inspiring <span class="text-gradient">Mastery.</span>
+        </h1>
+
+        <p class="hero-subtitle fade-up">
+            An extraordinary educational sanctuary combining classic academic rigor, championship athletics, and world-class fine arts.
+        </p>
+
+        <div class="hero-cta-group fade-up">
+            <a href="#sequence-experience" class="btn btn-primary btn-lg btn-glow">
+                <span>Begin Tour</span>
+                <i class="fa-solid fa-play"></i>
+            </a>
+            <a href="#contact" class="btn btn-secondary btn-lg">
+                <span>Schedule Visit</span>
+                <i class="fa-solid fa-calendar"></i>
+            </a>
+        </div>
+
+        <div class="hero-stats-strip fade-up">
+            <div class="hero-stat-item">
+                <span class="stat-number">50+</span>
+                <span class="stat-label">Acres Campus</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="hero-stat-item">
+                <span class="stat-number">1:8</span>
+                <span class="stat-label">Faculty Ratio</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="hero-stat-item">
+                <span class="stat-number">99%</span>
+                <span class="stat-label">Top Placements</span>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <a href="#sequence-experience" aria-label="Scroll down to explore campus">
+                <span class="scroll-mouse">
+                    <span class="scroll-wheel"></span>
+                </span>
+                <span class="scroll-text">EXPLORE CAMPUS</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+
+<!-- CORE FEATURE: CINEMATIC SCROLL-DRIVEN SEQUENCE SECTION -->
+<section id="sequence-experience" class="sequence-track-section">
+    
+    <!-- PINNED CONTAINER -->
+    <div id="sequence-pin-container" class="sequence-pin-container">
+        
+        <!-- Canvas Rendering Layer -->
+        <canvas id="sequence-canvas" class="sequence-canvas"></canvas>
+        <div class="canvas-overlay-gradient"></div>
+
+        <!-- Section Navigation Pills (Apple Style) -->
+        <div class="sequence-nav-pills" id="sequence-nav-pills">
+            {% for item in sequence_folders %}
+            <button class="seq-pill-btn {% if loop.first %}active{% endif %}" data-key="{{ item.key }}" data-index="{{ loop.index0 }}">
+                <span class="pill-num">0{{ loop.index }}</span>
+                <span class="pill-title">{{ item.title }}</span>
+            </button>
+            {% endfor %}
+        </div>
+
+        <!-- Dynamic Content Panels -->
+        <div class="sequence-panels-wrapper">
+            {% for item in sequence_folders %}
+            <div class="sequence-panel {% if loop.first %}active{% endif %}" id="panel-{{ item.key }}" data-key="{{ item.key }}">
+                <div class="panel-card glass-card">
+                    <div class="panel-header">
+                        <span class="panel-tag">{{ item.tagline }}</span>
+                        <h2 class="panel-title">{{ item.title }}</h2>
+                    </div>
+                    <p class="panel-description">{{ item.description }}</p>
+                    
+                    <div class="panel-stats-grid">
+                        {% for stat in item.stats %}
+                        <div class="panel-stat">
+                            <span class="panel-stat-val">{{ stat.value }}</span>
+                            <span class="panel-stat-lbl">{{ stat.label }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="panel-actions">
+                        <a href="#contact" class="btn btn-outline btn-sm">
+                            <span>{{ item.cta }}</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Frame Progress Indicator bar -->
+        <div class="sequence-progress-bar">
+            <div id="sequence-progress-fill" class="sequence-progress-fill"></div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ACADEMICS SECTION -->
+<section id="academics" class="section-padding academics-section">
+    <div class="container">
+        <div class="section-header text-center">
+            <span class="section-subtitle">Academic Rigor</span>
+            <h2 class="section-title">Curriculum for <span class="text-gradient">Visionaries</span></h2>
+            <p class="section-description">
+                Interdisciplinary pedagogy combining Socratic inquiry with advanced STEM research to develop articulate global leaders.
+            </p>
+        </div>
+
+        <div class="academics-grid">
+            <div class="academic-card glass-card scroll-reveal">
+                <div class="card-icon"><i class="fa-solid fa-atom"></i></div>
+                <h3 class="card-title">STEM & Robotics</h3>
+                <p class="card-text">
+                    Artificial intelligence labs, robotics prototyping, and astrophysics research in partnership with leading university research hubs.
+                </p>
+                <ul class="card-checklist">
+                    <li><i class="fa-solid fa-check"></i> AI & Data Science Track</li>
+                    <li><i class="fa-solid fa-check"></i> 3D Fabrication Suite</li>
+                    <li><i class="fa-solid fa-check"></i> Championship Robotics</li>
+                </ul>
+            </div>
+
+            <div class="academic-card glass-card scroll-reveal">
+                <div class="card-icon"><i class="fa-solid fa-book-journal-whills"></i></div>
+                <h3 class="card-title">Humanities & Ethics</h3>
+                <p class="card-text">
+                    Socratic seminars, philosophy, global ethics, and multi-language immersion programs designed to build articulate global leaders.
+                </p>
+                <ul class="card-checklist">
+                    <li><i class="fa-solid fa-check"></i> Oxford-style Socratic Seminars</li>
+                    <li><i class="fa-solid fa-check"></i> Model United Nations</li>
+                    <li><i class="fa-solid fa-check"></i> 5 Foreign Languages</li>
+                </ul>
+            </div>
+
+            <div class="academic-card glass-card scroll-reveal">
+                <div class="card-icon"><i class="fa-solid fa-palette"></i></div>
+                <h3 class="card-title">Fine Arts & Sound</h3>
+                <p class="card-text">
+                    Professional studios for fine visual arts, cinema synthesis, orchestral composition, and spatial acoustic architecture.
+                </p>
+                <ul class="card-checklist">
+                    <li><i class="fa-solid fa-check"></i> Digital Cinema Studio</li>
+                    <li><i class="fa-solid fa-check"></i> 80-Piece Symphony Orchestra</li>
+                    <li><i class="fa-solid fa-check"></i> Fine Arts Exhibition</li>
+                </ul>
+            </div>
+
+            <div class="academic-card glass-card scroll-reveal">
+                <div class="card-icon"><i class="fa-solid fa-chart-line"></i></div>
+                <h3 class="card-title">Venture Incubator</h3>
+                <p class="card-text">
+                    Student-led incubators where young founders master financial modeling, product design, pitch presentation, and social enterprise.
+                </p>
+                <ul class="card-checklist">
+                    <li><i class="fa-solid fa-check"></i> Seed Grant Incubator</li>
+                    <li><i class="fa-solid fa-check"></i> Executive Mentorship</li>
+                    <li><i class="fa-solid fa-check"></i> Social Impact Capstones</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ADMISSIONS TIMELINE SECTION -->
+<section id="admissions" class="section-padding admissions-section bg-alt">
+    <div class="container">
+        <div class="section-header text-center">
+            <span class="section-subtitle">Admissions Journey</span>
+            <h2 class="section-title">Your Path to <span class="text-gradient">Excellence</span></h2>
+            <p class="section-description">
+                We invite curious, motivated, and open-minded students to join our extraordinary community.
+            </p>
+        </div>
+
+        <div class="timeline-container">
+            <div class="timeline-step scroll-reveal">
+                <div class="step-badge">1</div>
+                <div class="step-content glass-card">
+                    <h3 class="step-title">Inquiry & Dossier</h3>
+                    <p class="step-text">Submit an online inquiry to receive our prospectus and schedule your counselor call.</p>
+                </div>
+            </div>
+
+            <div class="timeline-step scroll-reveal">
+                <div class="step-badge">2</div>
+                <div class="step-content glass-card">
+                    <h3 class="step-title">Campus Tour</h3>
+                    <p class="step-text">Experience our 50-acre campus, observe live research labs, and meet current faculty.</p>
+                </div>
+            </div>
+
+            <div class="timeline-step scroll-reveal">
+                <div class="step-badge">3</div>
+                <div class="step-content glass-card">
+                    <h3 class="step-title">Assessment & Dialogue</h3>
+                    <p class="step-text">A multi-faceted review celebrating academic achievement, artistic passion, and character.</p>
+                </div>
+            </div>
+
+            <div class="timeline-step scroll-reveal">
+                <div class="step-badge">4</div>
+                <div class="step-content glass-card">
+                    <h3 class="step-title">Welcome & Orientation</h3>
+                    <p class="step-text">Receive formal acceptance, complete enrollment, and join the Excellence Academy cohort.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="admissions-cta-card glass-card text-center scroll-reveal">
+            <h3>Applications for 2026-2027 are Open</h3>
+            <p>Priority deadline for international and scholarship applicants is December 15, 2026.</p>
+            <a href="#contact" class="btn btn-primary btn-lg btn-glow">
+                <span>Apply Now</span>
+                <i class="fa-solid fa-file-signature"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+
+<!-- FACULTY & LEADERSHIP SECTION -->
+<section id="faculty" class="section-padding faculty-section">
+    <div class="container">
+        <div class="section-header text-center">
+            <span class="section-subtitle">World-Class Educators</span>
+            <h2 class="section-title">Mentors Who <span class="text-gradient">Inspire</span></h2>
+            <p class="section-description">
+                85% of our faculty hold advanced doctoral or master's degrees from renowned global universities.
+            </p>
+        </div>
+
+        <div class="faculty-grid">
+            {% for member in faculty_members %}
+            <div class="faculty-card glass-card scroll-reveal">
+                <div class="faculty-avatar">
+                    {% if member.photo_url %}
+                    <img src="{{ member.photo_url }}" alt="{{ member.name }}" class="faculty-img">
+                    {% else %}
+                    <div class="avatar-placeholder"><i class="fa-solid fa-user-tie"></i></div>
+                    {% endif %}
+                </div>
+                <div class="faculty-info">
+                    <h3 class="faculty-name">{{ member.name }}</h3>
+                    <span class="faculty-role">{{ member.role }} &bull; {{ member.department }}</span>
+                    <p class="faculty-bio">{{ member.bio }}</p>
+                </div>
+            </div>
+            {% else %}
+            <p class="text-center text-muted">No faculty members currently listed.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+
+<!-- LATEST NEWS & UPDATES SECTION -->
+<section id="news" class="section-padding news-preview-section bg-alt">
+    <div class="container">
+        <div class="section-header text-center">
+            <span class="section-subtitle">Campus Journal</span>
+            <h2 class="section-title">Latest <span class="text-gradient">News & Media</span></h2>
+            <p class="section-description">
+                Discover the latest achievements, research breakthroughs, and announcements from Excellence Academy.
+            </p>
+        </div>
+
+        <div class="news-grid">
+            {% for post in latest_news %}
+            <div class="news-card glass-card scroll-reveal">
+                {% if post.image_url %}
+                <div class="news-thumb">
+                    <img src="{{ post.image_url }}" alt="{{ post.title }}">
+                </div>
+                {% elif post.video_url %}
+                <div class="news-thumb news-video-thumb">
+                    <i class="fa-solid fa-circle-play video-play-icon"></i>
+                </div>
+                {% else %}
+                <div class="news-thumb news-default-thumb">
+                    <i class="fa-solid fa-newspaper"></i>
+                </div>
+                {% endif %}
+                <div class="news-body">
+                    <span class="news-date"><i class="fa-regular fa-calendar"></i> {{ post.published_at.strftime('%B %d, %Y') }}</span>
+                    <h3 class="news-title"><a href="{{ url_for('news_detail', post_id=post.id) }}">{{ post.title }}</a></h3>
+                    <p class="news-excerpt">{{ post.content | truncate(130) }}</p>
+                    <a href="{{ url_for('news_detail', post_id=post.id) }}" class="news-read-more">
+                        <span>Read Full Story</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            {% else %}
+            <div class="text-center text-muted" style="grid-column: 1 / -1;">
+                <p>No recent news posts published yet.</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="text-center margin-top-lg" style="margin-top: 3rem;">
+            <a href="/news" class="btn btn-outline">
+                <span>View All News & Updates</span>
+                <i class="fa-solid fa-newspaper"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+
+<!-- TESTIMONIALS & COMMUNITY -->
+<section id="testimonials" class="section-padding testimonials-section bg-alt">
+    <div class="container">
+        <div class="section-header text-center">
+            <span class="section-subtitle">Voices of Excellence</span>
+            <h2 class="section-title">Community <span class="text-gradient">Perspectives</span></h2>
+        </div>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card glass-card scroll-reveal">
+                <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                <p class="quote-text">
+                    "Excellence Academy gave my daughter not just academic competence, but unshakeable confidence and intellectual courage."
+                </p>
+                <div class="quote-author">
+                    <div class="author-details">
+                        <span class="author-name">Dr. Robert Harrington</span>
+                        <span class="author-title">Parent of Class of '25 Student</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card glass-card scroll-reveal">
+                <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                <p class="quote-text">
+                    "The scrollytelling virtual tour initially drew me in, but the faculty, robotics lab, and artistic atmosphere made it my true home."
+                </p>
+                <div class="quote-author">
+                    <div class="author-details">
+                        <span class="author-name">Aria Montgomery</span>
+                        <span class="author-title">Senior & Robotics Captain</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card glass-card scroll-reveal">
+                <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                <p class="quote-text">
+                    "Transitioning to Stanford felt seamless because Excellence Academy taught me how to think critically and lead with empathy."
+                </p>
+                <div class="quote-author">
+                    <div class="author-details">
+                        <span class="author-name">Julian Reynolds</span>
+                        <span class="author-title">Alumnus, Stanford University '28</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- CONTACT US SECTION — REDESIGNED TWO-COLUMN LAYOUT -->
+<section id="contact" class="section-padding contact-section">
+    <div class="container">
+        <div class="section-header text-center">
+            <span class="section-subtitle">CONNECT WITH US</span>
+            <h2 class="section-title">Start Your <span class="text-gradient">Journey</span></h2>
+            <p class="section-description">
+                Our admissions team is available to answer your questions, schedule campus visits, and guide your application.
+            </p>
+        </div>
+
+        <div class="contact-wrapper">
+            <!-- LEFT COLUMN: Contact Info Card -->
+            <div class="contact-info-card glass-card scroll-reveal">
+                <div class="card-header-block">
+                    <h3>Contact Admissions</h3>
+                    <p>Reach out to our admissions office during business hours.</p>
+                </div>
+
+                <div class="info-items-list">
+                    <div class="info-item">
+                        <div class="info-icon-bubble">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div class="info-text">
+                            <strong class="info-label">Campus Address</strong>
+                            <span class="info-val">100 Excellence Boulevard, Academic Heights</span>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon-bubble">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div class="info-text">
+                            <strong class="info-label">Email Enquiries</strong>
+                            <span class="info-val">admissions@excellenceacademy.edu</span>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon-bubble">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div class="info-text">
+                            <strong class="info-label">Phone Office</strong>
+                            <span class="info-val">+1 (800) 555-EXCELLENCE</span>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon-bubble">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div class="info-text">
+                            <strong class="info-label">Office Hours</strong>
+                            <span class="info-val">Mon - Fri: 8:00 AM - 5:00 PM EST</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Campus Map Element -->
+                <div class="campus-map-card">
+                    <div class="map-bg-preview" style="background-image: url('/static/images/school/ezgif-frame-005.jpg');"></div>
+                    <div class="map-overlay-content">
+                        <div class="map-pin-badge">
+                            <i class="fa-solid fa-map-pin"></i>
+                            <span>50-Acre Main Campus</span>
+                        </div>
+                        <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn btn-secondary btn-sm btn-map">
+                            <i class="fa-solid fa-location-arrow"></i>
+                            <span>View Interactive Map</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: Send Message Form Card -->
+            <div class="contact-form-card glass-card scroll-reveal">
+                <form id="contact-form" class="contact-form">
+                    <div class="form-header">
+                        <h3>Send a Message</h3>
+                        <p>Fill out the form below and an admissions counselor will respond within 24 hours.</p>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contact-name">Full Name *</label>
+                            <input type="text" id="contact-name" name="name" placeholder="e.g. Elizabeth Warren" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-email">Email Address *</label>
+                            <input type="email" id="contact-email" name="email" placeholder="e.g. elizabeth@example.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contact-phone">Phone Number</label>
+                            <input type="tel" id="contact-phone" name="phone" placeholder="e.g. +1 (555) 019-2831">
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-subject">Inquiry Subject *</label>
+                            <div class="select-wrapper">
+                                <select id="contact-subject" name="subject" required>
+                                    <option value="Admissions Inquiry">Admissions Inquiry</option>
+                                    <option value="Campus Tour Booking">Schedule Campus Tour</option>
+                                    <option value="Financial Aid & Scholarship">Financial Aid & Scholarship</option>
+                                    <option value="General Question">General Question</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down select-arrow"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact-message">Message *</label>
+                        <textarea id="contact-message" name="message" rows="4" placeholder="Tell us about your student's interests..." required></textarea>
+                    </div>
+
+                    <button type="submit" id="contact-submit-btn" class="btn btn-primary btn-block btn-glow">
+                        <span>Send Message</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                    
+                    <div id="form-feedback" class="form-feedback"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

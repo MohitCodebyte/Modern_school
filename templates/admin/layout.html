@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin Dashboard — Excellence Academy CMS{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <style>
+        body.admin-body {
+            display: flex;
+            min-height: 100vh;
+            background: #F4F6F9;
+            font-family: var(--font-body);
+        }
+
+        .admin-sidebar {
+            width: 260px;
+            background: #0A192F;
+            color: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        .admin-brand {
+            padding: 1.75rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .admin-brand .logo-mark {
+            width: 38px;
+            height: 38px;
+            font-size: 1rem;
+        }
+
+        .admin-menu {
+            list-style: none;
+            padding: 1.5rem 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            flex: 1;
+        }
+
+        .admin-menu a {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            padding: 0.85rem 1.15rem;
+            color: rgba(255, 255, 255, 0.7);
+            border-radius: var(--radius-md);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .admin-menu a:hover,
+        .admin-menu a.active {
+            color: #FFFFFF;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .admin-main {
+            margin-left: 260px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .admin-topbar {
+            background: #FFFFFF;
+            height: 70px;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 90;
+        }
+
+        .admin-content {
+            padding: 2.5rem;
+            flex: 1;
+        }
+
+        .stat-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .cms-card {
+            background: #FFFFFF;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            padding: 1.75rem;
+        }
+
+        .cms-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .cms-table th, .cms-table td {
+            padding: 1rem 1.25rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-subtle);
+            font-size: 0.925rem;
+        }
+
+        .cms-table th {
+            background: #F8FAFC;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .badge-active {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10B981;
+            padding: 0.25rem 0.65rem;
+            border-radius: var(--radius-full);
+            font-size: 0.775rem;
+            font-weight: 700;
+        }
+
+        .badge-inactive {
+            background: rgba(239, 68, 68, 0.1);
+            color: #EF4444;
+            padding: 0.25rem 0.65rem;
+            border-radius: var(--radius-full);
+            font-size: 0.775rem;
+            font-weight: 700;
+        }
+
+        .admin-dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .btn-action-delete {
+            background: rgba(239, 68, 68, 0.1);
+            color: #EF4444;
+            border: none;
+            padding: 0.45rem 0.85rem;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: background 0.2s ease;
+        }
+
+        .btn-action-delete:hover {
+            background: #EF4444;
+            color: #FFFFFF;
+        }
+
+        .admin-toggle-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            font-size: 1.25rem;
+            color: var(--accent-primary);
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .admin-sidebar-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 25, 47, 0.5);
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .admin-sidebar-backdrop.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        @media (max-width: 992px) {
+            .admin-sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s var(--transition-smooth);
+                z-index: 1000;
+                box-shadow: 0 0 30px rgba(0,0,0,0.2);
+            }
+
+            .admin-sidebar.open {
+                transform: translateX(0);
+            }
+
+            .admin-main {
+                margin-left: 0;
+            }
+
+            .admin-topbar {
+                padding: 0 1.25rem;
+            }
+
+            .admin-content {
+                padding: 1.25rem;
+            }
+
+            .admin-toggle-btn {
+                display: inline-block;
+            }
+        }
+    </style>
+</head>
+<body class="admin-body">
+
+    <!-- SIDEBAR BACKDROP OVERLAY -->
+    <div class="admin-sidebar-backdrop" id="admin-sidebar-backdrop"></div>
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="admin-sidebar">
+        <div class="admin-brand">
+            <div class="logo-mark">EA</div>
+            <div>
+                <strong style="display: block; font-size: 1rem; line-height: 1.2;">EXCELLENCE</strong>
+                <span style="font-size: 0.75rem; color: rgba(255,255,255,0.6); letter-spacing: 0.1em;">CMS ADMIN</span>
+            </div>
+        </div>
+
+        <ul class="admin-menu">
+            <li>
+                <a href="{{ url_for('admin.dashboard') }}" class="{% if request.endpoint == 'admin.dashboard' %}active{% endif %}">
+                    <i class="fa-solid fa-chart-line"></i> Dashboard Home
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('admin.manage_announcements') }}" class="{% if request.endpoint == 'admin.manage_announcements' %}active{% endif %}">
+                    <i class="fa-solid fa-bullhorn"></i> Announcements
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('admin.manage_news') }}" class="{% if request.endpoint == 'admin.manage_news' %}active{% endif %}">
+                    <i class="fa-solid fa-newspaper"></i> News & Media
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('admin.manage_faculty') }}" class="{% if request.endpoint == 'admin.manage_faculty' %}active{% endif %}">
+                    <i class="fa-solid fa-user-tie"></i> Faculty Members
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('admin.manage_scores') }}" class="{% if request.endpoint == 'admin.manage_scores' %}active{% endif %}">
+                    <i class="fa-solid fa-graduation-cap"></i> Student Scorecards
+                </a>
+            </li>
+
+            <li style="margin-top: auto; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem;">
+                <a href="/" target="_self" style="color: var(--accent-secondary);">
+                    <i class="fa-solid fa-globe"></i> View Public Site
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('admin.logout') }}" style="color: #EF4444;">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- MAIN DASHBOARD CONTENT AREA -->
+    <div class="admin-main">
+        <header class="admin-topbar">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <button id="admin-sidebar-toggle" class="admin-toggle-btn" aria-label="Toggle Navigation Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary);">
+                    {% block header_title %}Admin Control Panel{% endblock %}
+                </h2>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <a href="/" target="_self" class="btn btn-outline btn-sm">
+                    <i class="fa-solid fa-house"></i> View Website
+                </a>
+                <span class="badge" style="background: rgba(10,25,47,0.06); padding: 0.4rem 0.85rem; border-radius: var(--radius-full); font-size: 0.85rem; font-weight: 600;">
+                    <i class="fa-solid fa-user-shield"></i> {{ current_user.username }}
+                </span>
+            </div>
+        </header>
+
+        <main class="admin-content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                {% for category, message in messages %}
+                  <div class="alert" style="padding: 1rem 1.25rem; border-radius: var(--radius-md); margin-bottom: 2rem; font-weight: 500;
+                      {% if category == 'error' %}background: rgba(220, 38, 38, 0.08); color: #DC2626; border: 1px solid rgba(220, 38, 38, 0.2);{% elif category == 'success' %}background: rgba(16, 185, 129, 0.08); color: #10B981; border: 1px solid rgba(16, 185, 129, 0.2);{% else %}background: rgba(14, 165, 233, 0.08); color: #0EA5E9; border: 1px solid rgba(14, 165, 233, 0.2);{% endif %}">
+                      <i class="fa-solid {% if category == 'error' %}fa-triangle-exclamation{% elif category == 'success' %}fa-circle-check{% else %}fa-circle-info{% endif %}"></i> {{ message }}
+                  </div>
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggleBtn = document.getElementById('admin-sidebar-toggle');
+            const sidebar = document.querySelector('.admin-sidebar');
+            const backdrop = document.getElementById('admin-sidebar-backdrop');
+
+            function toggleAdminSidebar(show) {
+                const isOpen = show !== undefined ? show : !sidebar.classList.contains('open');
+                if (isOpen) {
+                    sidebar.classList.add('open');
+                    backdrop.classList.add('active');
+                } else {
+                    sidebar.classList.remove('open');
+                    backdrop.classList.remove('active');
+                }
+            }
+
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', () => toggleAdminSidebar());
+            }
+            if (backdrop) {
+                backdrop.addEventListener('click', () => toggleAdminSidebar(false));
+            }
+        });
+    </script>
+</body>
+</html>

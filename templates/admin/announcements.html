@@ -1,0 +1,93 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}Manage Announcements — Excellence Academy CMS{% endblock %}
+{% block header_title %}Manage Announcements{% endblock %}
+
+{% block content %}
+<div class="admin-dashboard-grid">
+
+    <!-- Announcements Table -->
+    <div class="cms-card">
+        <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem;">Current Announcements</h3>
+
+        <div class="table-responsive">
+            <table class="cms-table">
+                <thead>
+                    <tr>
+                        <th>Title & Message</th>
+                        <th>Status</th>
+                        <th>Expires</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ann in announcements %}
+                    <tr>
+                        <td>
+                            <strong style="display: block; font-size: 1rem; color: var(--text-primary);">{{ ann.title }}</strong>
+                            <span style="font-size: 0.875rem; color: var(--text-secondary);">{{ ann.message }}</span>
+                        </td>
+                        <td>
+                            {% if ann.is_active %}
+                            <span class="badge-active">Active</span>
+                            {% else %}
+                            <span class="badge-inactive">Inactive</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ ann.expires_at.strftime('%Y-%m-%d') if ann.expires_at else 'Never' }}</td>
+                        <td>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <form action="{{ url_for('admin.toggle_announcement', ann_id=ann.id) }}" method="POST">
+                                    <button type="submit" class="btn btn-outline btn-sm" style="padding: 0.35rem 0.65rem; font-size: 0.8rem;">
+                                        {% if ann.is_active %}Disable{% else %}Activate{% endif %}
+                                    </button>
+                                </form>
+                                <form action="{{ url_for('admin.delete_announcement', ann_id=ann.id) }}" method="POST" onsubmit="return confirm('Delete this announcement?');">
+                                    <button type="submit" class="btn-action-delete">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="4" class="text-muted text-center" style="padding: 2rem;">No announcements created yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Create Announcement Form -->
+    <div class="cms-card">
+        <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 1.25rem;">
+            <i class="fa-solid fa-plus-circle" style="color: var(--accent-primary);"></i> Add Announcement
+        </h3>
+
+        <form action="{{ url_for('admin.manage_announcements') }}" method="POST" style="display: flex; flex-direction: column; gap: 1.25rem;">
+            <div class="form-group" style="display: flex; flex-direction: column; gap: 0.4rem;">
+                <label for="title" style="font-weight: 600; font-size: 0.875rem;">Title <span style="color: red;">*</span></label>
+                <input type="text" id="title" name="title" placeholder="e.g. Admissions Deadline Extended" required style="padding: 0.75rem 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+            </div>
+
+            <div class="form-group" style="display: flex; flex-direction: column; gap: 0.4rem;">
+                <label for="message" style="font-weight: 600; font-size: 0.875rem;">Message <span style="color: red;">*</span></label>
+                <textarea id="message" name="message" rows="4" placeholder="Enter full announcement text..." required style="padding: 0.75rem 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); font-family: var(--font-body);"></textarea>
+            </div>
+
+            <div class="form-group" style="display: flex; flex-direction: column; gap: 0.4rem;">
+                <label for="expires_at" style="font-weight: 600; font-size: 0.875rem;">Expiration Date (Optional)</label>
+                <input type="date" id="expires_at" name="expires_at" style="padding: 0.75rem 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+            </div>
+
+            <div class="form-group" style="display: flex; align-items: center; gap: 0.75rem;">
+                <input type="checkbox" id="is_active" name="is_active" checked style="width: 18px; height: 18px;">
+                <label for="is_active" style="font-weight: 600; font-size: 0.9rem;">Show immediately on public site</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top: 0.5rem;">
+                <i class="fa-solid fa-paper-plane"></i> Save Announcement
+            </button>
+        </form>
+    </div>
+
+</div>
+{% endblock %}
