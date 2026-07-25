@@ -5,8 +5,4 @@ Flask-Login>=0.6.3
 python-dotenv>=1.0.0
 Werkzeug>=3.0.0
 PyMySQL>=1.1.0
-<<<<<<< HEAD
 gunicorn>=23.0.0
-=======
-gunicorn>=23.0.0
->>>>>>> 05bd42ada044fd0d51e6eb91652dc4069d32ea53
